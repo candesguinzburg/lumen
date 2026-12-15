@@ -1229,6 +1229,7 @@ function emoBlock(T){
 }
 function renderSheet(flash){
   if(!sheetMode)return;
+  if(!$('#classDrawer').hidden)drawerOpen(false,true); /* un panel a la vez */
   sheet.hidden=false;
   if(TEST.on&&sheetMode.type==='classalgo'){renderClassAlgo();return;}
   if(sheetMode.type==='query'){renderQuery();return;}
@@ -1604,8 +1605,9 @@ function renderStudentTabs(T){
   const M=sheetMode;M.tab=M.tab||'sug';M.layer=M.layer||2;
   $('#shSub').innerHTML=`${esc(whereOf(T))} · ${srcBadge(T)} · <span class="layer-tag">Capa ${M.layer}</span>`;
   if(M.layer===3){renderLayer3(T);M.sig=sheetSig(T);return;}
-  const tabs=[['sug','Sugerencias'],['prog','Progreso'],['est','Estado orientativo']];
-  const body=M.tab==='prog'?progHtml(T):M.tab==='est'?estHtml(T):sugHtml(T);
+  const tabs=[['sug','Sugerencias'],['prog','Progreso']];
+  if(M.tab==='est')M.tab='sug';
+  const body=M.tab==='prog'?progHtml(T):sugHtml(T);
   shBody.innerHTML=`<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${M.tab===k}">${l}</button>`).join('')}</div>${body}`;
   shBody.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{M.tab=b.dataset.tab;renderSheet(false);});
   shFoot.innerHTML=`<button id="fMore">Ver más</button>${M.tab==='sug'?'<button class="primary" id="fYes">La apliqué</button>':'<button class="primary" id="fClose2">Cerrar</button>'}`;
@@ -1624,6 +1626,7 @@ function renderLayer3(T){
       <h3>Historial de cuentas</h3><div class="hist">${P.hist.slice(-14).reverse().map(x=>`<div><span>${x.ok?'✓':'✗'} ${esc(x.q)}</span><span>${(x.ms/1000).toFixed(1)} s</span></div>`).join('')||'<span class="note">Sin cuentas todavía.</span>'}</div>
       <h3>Cambios de nivel</h3><div class="hist">${P.decisions.slice().reverse().map(d=>`<div><span>N${d.from} → N${d.to}</span><span>${new Date(d.t).toLocaleTimeString('es-AR',{hour12:false})}</span></div>`).join('')||'<span class="note">Sin cambios.</span>'}</div>`;
   }
+  h+=`<h3${P?'':' class="first"'}>Estado orientativo</h3>`+estHtml(T);
   h+=`<h3>Datos de contexto</h3><div class="kv"><span>Actividad</span><b>Matemática</b><span>Momento de clase</span><b>${esc(CONTEXTS[S.ctx].label)}</b><span>Ayudas pedidas</span><b>${P?P.helpCount:0}</b><span>Origen de los datos</span><b>${T.src==='real'?'Real':T.src==='sim'?'Simulado':'Cámara (estimación)'}</b>${T.state?`<span>Estado orientativo</span><b>${esc(T.state)} (indicio ${certOf(T)})</b>`:''}</div>
     <h3>Alertas previas</h3><div class="hist">${hist.map(a=>`<div><span>${esc(a.title)}</span><span>${esc(a.why)}</span></div>`).join('')||'<span class="note">Ninguna.</span>'}</div>`;
   shBody.innerHTML=h;
@@ -1951,12 +1954,10 @@ function renderTestStudent(T){
   if(M.layer===3){renderTestDetail(T);M.sig=sheetSig(T);return;}
   const h=P.hist.slice(-8),ok=h.filter(x=>x.ok).length,es=errStreak(T),last=P.hist[P.hist.length-1];
   let b=`<div class="state-row"><span class="chip" style="background:${st.col}">${st.label}</span>${T.algoBy==='individual'&&T.t3!=='ok'&&T.mode==='fixed'?'<span class="note">mejorando…</span>':''}</div>`;
-  b+=`<div class="blk"><h3>Qué hace</h3><p class="big">${esc(SCN_ACT[TEST.sit]||'Matemática')}</p><p class="sm">Algoritmo: <b>${esc(ALGOS[T.algo].n)}</b>${T.algoBy==='individual'?` (solo para ${esc(T.name)})`:T.algoBy==='clase'?' (el de la clase)':''}</p></div>`;
-  b+=`<div class="blk"><h3>Cómo va</h3><div class="dots" style="margin:2px 0 7px">${h.map(x=>`<b class="${x.ok?'':'x'}" title="${esc(x.q)} = ${x.ans}"></b>`).join('')}</div><p class="big">${es>=2?`Se equivocó en las últimas ${es} cuentas`:`${ok} de ${h.length} cuentas bien`}</p>${last?`<p class="sm">Última: ${esc(last.q)} = ${last.ans} ${last.ok?'✓':`✗ (es ${last.right})`}</p>`:''}</div>`;
-  b+=`<div class="blk"><h3>Cómo se siente</h3><p class="big">${esc(FEEL[T.state]||T.state)}</p><p class="sm">Es un indicio, no un diagnóstico.</p></div>`;
+  b+=`<div class="blk"><h3>Qué hace y cómo va</h3><p class="big">${esc(SCN_ACT[TEST.sit]||'Matemática')} · ${es>=2?`${es} errores seguidos`:`${ok} de ${h.length} bien`}</p><div class="dots" style="margin:6px 0 4px">${h.map(x=>`<b class="${x.ok?'':'x'}" title="${esc(x.q)} = ${x.ans}"></b>`).join('')}</div><p class="sm">Algoritmo: <b>${esc(ALGOS[T.algo].n)}</b>${T.algoBy==='individual'?` (solo para ${esc(T.name)})`:T.algoBy==='clase'?' (el de la clase)':''}. Cómo se siente y el historial, en «Ver más».</p></div>`;
   if(!tk.near){
     b+=T.t3==='watch'
-      ?`<div class="blk"><h3>Probá esto</h3><div class="acts"><button class="act main" id="tNear"><i>→</i><span>Acercate y hablá con ${esc(T.name)}</span></button></div><p class="sm" style="margin-top:8px">Evitá: ${esc((TIPS[T.state]||TIPS.Atento).evitar)}</p></div>`
+      ?`<div class="blk"><h3>Probá esto</h3><div class="acts"><button class="act main" id="tNear"><i>→</i><span>Acercate y hablá con ${esc(T.name)}</span></button></div></div>`
       :`<div class="blk"><h3>Probá esto</h3><p>Va bien. No hace falta intervenir.</p><div class="acts" style="margin-top:8px"><button class="act" id="tNear"><i>→</i><span>Acercate igual a ver cómo viene</span></button></div></div>`;
   }else{
     const Q=talkQs(T);
@@ -2048,6 +2049,7 @@ function renderDrawer(){
     $('#dNeed').querySelectorAll('button').forEach(x=>x.onclick=()=>openStudent(+x.dataset.id));}
 }
 function drawerOpen(on,silent){
+  if(on&&sheetMode)closeSheet(); /* un panel a la vez: no tapar el campo visual */
   const d=$('#classDrawer');d.hidden=!on;$('#btnClass').setAttribute('aria-pressed',on?'true':'false');
   if(on){dSig='';nSig='';renderDrawer();}
   if(!silent)tlog(on?'panel-abierto':'panel-cerrado','Estadísticas');
