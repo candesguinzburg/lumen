@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%20cx%3D%22.34%22%20cy%3D%22.3%22%20r%3D%22.8%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22/%3E%3Cstop%20offset%3D%22.12%22%20stop-color%3D%22%23fff%22/%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%23ffe9b8%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23ffb86b%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237a4bff%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E">
-<title>Lumen · Docentes</title>
+<title>Lumen · Docente</title>
 <style>
 :root{
   --bg:#06060b; --panel:rgba(255,255,255,.035); --panel2:rgba(255,255,255,.06); --line:rgba(255,232,190,.14);
@@ -393,15 +393,6 @@ body.testing .ico.wide{display:grid}
 .tend-list li b{color:var(--mut);font-weight:600;font-size:12px}
 .btn[disabled]{opacity:.4;cursor:not-allowed}
 
-/* prototipo docentes: panel lateral visible, mismo lente que el test */
-body.app aside.side{display:flex!important}
-body.app .grid{grid-template-columns:minmax(0,1.9fr) minmax(310px,1fr);max-width:1500px}
-@media (max-width:980px){body.app .grid{grid-template-columns:minmax(0,1fr)}}
-body.app #btnPower{display:grid!important}
-body.app #classCard,body.app .app-hide{display:none!important}
-body.app header.top .sub{display:block}
-body.app #roster{display:none!important}
-
 </style>
 </head>
 <body>
@@ -516,7 +507,7 @@ body.app #roster{display:none!important}
         <div id="clQ"></div>
       </section>
 
-      <section class="card app-hide" id="scnCard">
+      <section class="card" id="scnCard">
         <h2>Escenarios de prueba <span class="badge sim">simulados</span></h2>
         <div class="scn-btns" id="scnBtns"></div>
         <div class="scn-info" id="scnInfo"><p class="note">Elegí un escenario. Todos empiezan igual y se pueden repetir. Sirven para ensayar el test de usabilidad.</p></div>
@@ -548,7 +539,7 @@ body.app #roster{display:none!important}
         <p class="msg" id="camMsg" role="status">Con cámara, cada rostro se calibra solo durante 4 s. Pedile al grupo cara neutra al empezar.</p>
       </section>
 
-      <section class="card app-hide">
+      <section class="card">
         <h2>Momento de clase <span class="note">(solo demo)</span></h2>
         <div class="seg-btns" id="ctxBtns"></div>
       </section>
@@ -560,23 +551,6 @@ body.app #roster{display:none!important}
       </section>
 
       <section class="card">
-        <h2>Estados en el aula</h2>
-        <p class="note" style="margin:0 0 8px">Sobre cada alumno hay un polígono con uno de tres estados. No depende solo del color: cada estado tiene su forma.</p>
-        <ul class="leg3">
-          <li><span class="pg" style="background:#6df7d0"></span>Bien<small>va bien</small></li>
-          <li><span class="pg" style="background:#ffb347">•</span>Atento a esto<small>le cuesta: mirá su ficha</small></li>
-          <li><span class="pg" style="background:#ff5a7a">!</span>Urgente<small>alerta: un chico en peligro</small></li>
-        </ul>
-        <p class="note" style="margin-top:8px">Hacé clic en un alumno para ver su ficha: podés acercarte a hablar, contarle a Lumen qué le pasa y adaptar su algoritmo. Las estadísticas y el algoritmo de toda la clase están en el botón <b>Estadísticas</b>.</p>
-      </section>
-
-      <section class="card">
-        <h2>Test de usabilidad</h2>
-        <p class="note" style="margin:0 0 10px">Versión guionada de este prototipo, con dos situaciones de aula, registro de cada clic y pantalla de resultados.</p>
-        <a class="btn" href="../test-usabilidad/">Abrir el prototipo de test</a>
-      </section>
-
-      <section class="card app-hide">
         <h2>Estados y ánimo en el aula</h2>
         <p class="note" style="margin:0 0 8px">Sobre cada cabeza hay un polígono. Su color <b>mezcla</b> los tonos de abajo según cuánto pesa cada señal: verde = sin indicios, y se va corriendo hacia violeta, naranja o rojo de a poco. Gris con línea punteada = sin datos. Es orientativo: tocá a la persona para ver más.</p>
         <div class="sub-h">Estado</div>
@@ -902,7 +876,7 @@ const CONTEXTS={
 /* ================= estado global ================= */
 const S={detail:false,sound:true,mode:'demo',tracks:[],seq:0,stream:null,landmarker:null,lastVT:-1,fps:0,frames:0,fpsT:0,ctx:'explicacion',t0:performance.now()};
 let active=[],alertSeq=0,viewIdx=0,sel=null,sheetMode=null,logLines=[];
-const APP=true;
+const APP=false;
 const TEST={on:true,sit:0,t0:0,started:false,ev:[],timers:[],classAlgo:'std',classAlgoT:null,series:[],nextSample:0};
 /* ================= v6 · modelo de progreso (simulado vs real) ================= */
 const REAL=new Map();            // alumnos reales conectados por el canal alumno↔docente (sid → entidad)
@@ -2071,7 +2045,7 @@ const gate=$('#tgate');
 function showGate(step){
   gate.hidden=false;
   if(step==='pick'){
-    gate.innerHTML=`<div><div class="lens"></div><h3>Test de usabilidad</h3><p>Elegí la situación antes de que se siente el participante.</p><div class="tg-row"><button class="tg-big" data-s="1"><b>1</b>Situación</button><button class="tg-big" data-s="2"><b>2</b>Situación</button></div></div>`;
+    gate.innerHTML=`<div><div class="lens"></div><h3>Docente</h3><p>Elegí una situación del aula.</p><div class="tg-row"><button class="tg-big" data-s="1"><b>1</b>Situación</button><button class="tg-big" data-s="2"><b>2</b>Situación</button></div></div>`;
     gate.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{testReset(+b.dataset.s);showGate('go');});
   }else{
     gate.innerHTML=`<div><div class="lens"></div><button class="tg-go" id="tGo">EMPEZAR</button><p style="margin:24px 0 0">Hacé clic cuando te lo indiquen</p></div>`;
