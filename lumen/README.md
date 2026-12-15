@@ -2,11 +2,9 @@
 
 Proyecto de Diseño Interactivo: un modelo de educación del año 2060, inspirado en Montessori, con lentes inteligentes para el alumno y para el docente.
 
-Equipo: Cande Guinzburg, Germán, Iñaki y Trinidad.
-
 | Carpeta | Qué es |
 | --- | --- |
-| `alumno/` | Lentes del alumno (6 a 9 años): juego de Números que se responde con los dedos frente a la cámara (versión de Germán, la que se probó con usuarios), iterada según los resultados. |
+| `alumno/` | Lentes del alumno (6 a 9 años): juego de Números que se responde con los dedos frente a la cámara (la versión que se probó con usuarios), iterada según los resultados. |
 | `docentes/` | Lente del docente: la clase de un vistazo y el detalle de cada alumno cuando lo pide, en dos situaciones guionadas (la versión que se probó con usuarios). |
 | `index.html` | Portada con acceso a los dos. |
 
