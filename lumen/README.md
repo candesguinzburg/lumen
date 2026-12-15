@@ -1,6 +1,6 @@
 # Lumen · Prototipos
 
-Proyecto de Diseño Interactivo: un modelo de educación del año 2060, inspirado en Montessori, con lentes inteligentes para el alumno y para el docente.
+Un modelo de educación inspirado en Montessori, con lentes inteligentes para el alumno y para el docente.
 
 | Carpeta | Qué es |
 | --- | --- |
