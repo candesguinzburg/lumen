@@ -6,19 +6,18 @@ Equipo: Cande Guinzburg, Germán, Iñaki y Trinidad.
 
 | Carpeta | Qué es |
 | --- | --- |
-| `alumno/` | Lentes del alumno (6 a 9 años): asistente de voz, lectura y matemáticas, estado con la cámara. |
 | `docentes/` | Lente del docente: la clase de un vistazo y el detalle de cada alumno cuando lo pide. |
-| `alumno-test/` | Versión del alumno que se usó en el test de usabilidad (juego de Números con conteo de dedos, de Germán), iterada según los resultados. |
+| `alumno/` | Lentes del alumno (6 a 9 años): juego de Números que se responde con los dedos frente a la cámara (versión de Germán, la que se probó con usuarios), iterada según los resultados. |
 | `test-usabilidad/` | Versión guionada del prototipo docente para los dos tests de usabilidad. |
-| `index.html` | Portada con acceso a los cuatro. |
+| `index.html` | Portada con acceso a los tres. |
 
 ## Cómo abrirlo
 
 - **Windows:** doble clic en `abrir.bat`. Levanta `http://localhost:8000` con Python y abre el navegador en la portada.
 - **GitHub Pages:** Settings → Pages → rama `main`, carpeta `/ (root)`. Queda en `https://<usuario>.github.io/<repo>/`.
-- El prototipo de docentes y el de test también andan con doble clic sobre su `index.html`. El de alumno necesita `localhost` o GitHub Pages, porque el micrófono no funciona con `file://`.
+- El prototipo de docentes y el de test también andan con doble clic sobre su `index.html`. El de alumno necesita `localhost` o GitHub Pages, porque la cámara no funciona con `file://`.
 
-Usá Chrome o Edge. El alumno necesita internet para el reconocimiento de voz y los modelos de cámara (MediaPipe).
+Usá Chrome o Edge. El alumno necesita internet para los modelos de cámara (MediaPipe).
 
 ## Prototipo docente
 
@@ -47,7 +46,7 @@ La guía del test (intro, tareas, preguntas y planilla) está en el documento de
 
 Cambios hechos después de los tests de usabilidad:
 
-- **Alumno (`alumno-test/`):**
+- **Alumno (`alumno/`):**
   - Antes de la primera multiplicación aparece «¡Ahora multiplicamos!», con voz y un ejemplo («2 × 3 es juntar 2 grupos de 3»). En el test, el único error fue en ese cambio de operación.
   - La pantalla de la cámara explica en palabras simples que Lumen mira las manos y la cara. Mientras juega, el chico ve el ojo 👁 que indica que la cámara está mirando.
   - El final ya no le muestra al chico la atención, la distracción ni el involucramiento. Ve un **camino** con las cuentas que hizo, lo que logró y qué le conviene seguir practicando. La estimación detallada pasó al panel ⚙, rotulada «Para el docente».
@@ -57,4 +56,4 @@ Cambios hechos después de los tests de usabilidad:
 
 ## Límites
 
-Es un prototipo especulativo. Los alumnos de la demo y sus cuentas son simulados. La lectura de emociones con la cámara es aproximada y no es un diagnóstico. No se graba video ni audio. Alumno y docentes se comunican solo entre pestañas del mismo navegador.
+Es un prototipo especulativo. Los alumnos de la demo y sus cuentas son simulados. La lectura de emociones con la cámara es aproximada y no es un diagnóstico. No se graba video ni audio.
