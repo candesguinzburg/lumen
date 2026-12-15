@@ -8,8 +8,9 @@ Equipo: Cande Guinzburg, Germán, Iñaki y Trinidad.
 | --- | --- |
 | `alumno/` | Lentes del alumno (6 a 9 años): asistente de voz, lectura y matemáticas, estado con la cámara. |
 | `docentes/` | Lente del docente: la clase de un vistazo y el detalle de cada alumno cuando lo pide. |
+| `alumno-test/` | Versión del alumno que se usó en el test de usabilidad (juego de Números con conteo de dedos, de Germán), iterada según los resultados. |
 | `test-usabilidad/` | Versión guionada del prototipo docente para los dos tests de usabilidad. |
-| `index.html` | Portada con acceso a los tres. |
+| `index.html` | Portada con acceso a los cuatro. |
 
 ## Cómo abrirlo
 
@@ -41,6 +42,18 @@ En modo demo, la clase corre sola. Tomás no sabe pedir prestado y Mateo cuenta 
 5. La tecla **M** abre la consola de la moderadora, con el cronómetro, los hitos, el CSV, el reinicio y "Terminar ahora".
 
 La guía del test (intro, tareas, preguntas y planilla) está en el documento del equipo: https://claude.ai/artifact/W4u5VLucovdtR6zVwtUnuZ
+
+## Iteración a partir de las pruebas
+
+Cambios hechos después de los tests de usabilidad:
+
+- **Alumno (`alumno-test/`):**
+  - Antes de la primera multiplicación aparece «¡Ahora multiplicamos!», con voz y un ejemplo («2 × 3 es juntar 2 grupos de 3»). En el test, el único error fue en ese cambio de operación.
+  - La pantalla de la cámara explica en palabras simples que Lumen mira las manos y la cara. Mientras juega, el chico ve el ojo 👁 que indica que la cámara está mirando.
+  - El final ya no le muestra al chico la atención, la distracción ni el involucramiento. Ve un **camino** con las cuentas que hizo, lo que logró y qué le conviene seguir practicando. La estimación detallada pasó al panel ⚙, rotulada «Para el docente».
+- **Docentes (`docentes/` y `test-usabilidad/`):**
+  - Las estadísticas y la ficha del alumno ya no se abren a la vez: al abrir una se cierra la otra, para no tapar el aula.
+  - La ficha es más corta. «Qué hace» y «Cómo va» quedaron en un solo bloque. «Cómo se siente», el estado orientativo y lo que conviene evitar pasaron a «Ver más».
 
 ## Límites
 
